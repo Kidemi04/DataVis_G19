@@ -1,0 +1,154 @@
+/* Styles for Q4: Age & Sex Diverging Butterfly Chart */
+.q4-heading {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: -0.025em;
+}
+
+.q4-takeaway {
+  margin-top: 0.4rem;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.q4-status {
+  display: grid;
+  min-height: clamp(8rem, 15vw, 13rem);
+  place-items: center;
+  background: var(--paper);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.q4-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-top: 0.85rem;
+}
+
+.q4-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.q4-mode-button {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.q4-mode-button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.q4-mode-button:hover {
+  border-color: var(--accent);
+}
+
+.q4-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.q4-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.q4-select-wrap select {
+  min-height: 44px;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.q4-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.q4-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.q4-legend-item:hover {
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.q4-legend-swatch {
+  width: 0.72rem;
+  height: 0.72rem;
+  flex: none;
+}
+
+.q4-chart {
+  position: relative;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.q4-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.q4-data-note {
+  margin-top: 0.65rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.q4-tooltip {
+  position: absolute;
+  z-index: 5;
+  max-width: min(22rem, calc(100% - 0.5rem));
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgb(21 21 21 / 14%);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
+  pointer-events: none;
+}
