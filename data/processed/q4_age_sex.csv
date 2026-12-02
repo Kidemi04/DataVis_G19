@@ -1,0 +1,165 @@
+"Age group","Sex","Road user","Sum(Hospitalisations)","Sum(non_fatal_days)","weighted_alos"
+"0-7","Female","Bus occupant",17,43,2.53
+"0-7","Female","Car driver",22,49,2.23
+"0-7","Female","Car passenger",1716,6985,4.07
+"0-7","Female","Car unknown position",81,256,3.16
+"0-7","Female","Heavy transport passenger",8,23,2.88
+"0-7","Female","Heavy transport unknown position",1,1,1
+"0-7","Female","Motorcyclist",98,181,1.85
+"0-7","Female","Other or unknown",65,106,1.63
+"0-7","Female","Pedal cyclist",737,1118,1.52
+"0-7","Female","Pedestrian",503,2308,4.59
+"0-7","Female","Pick-up truck or van occupant",14,25,1.79
+"0-7","Male","Bus occupant",22,36,1.64
+"0-7","Male","Car driver",22,135,6.14
+"0-7","Male","Car passenger",1707,6489,3.8
+"0-7","Male","Car unknown position",72,513,7.12
+"0-7","Male","Heavy transport passenger",6,6,1
+"0-7","Male","Motorcyclist",284,736,2.59
+"0-7","Male","Other or unknown",102,244,2.39
+"0-7","Male","Pedal cyclist",1560,2543,1.63
+"0-7","Male","Pedestrian",947,3639,3.84
+"0-7","Male","Pick-up truck or van occupant",21,43,2.05
+"17-25","Female","Bus occupant",123,328,2.67
+"17-25","Female","Car driver",15605,42239,2.71
+"17-25","Female","Car passenger",7640,28209,3.69
+"17-25","Female","Car unknown position",940,3401,3.62
+"17-25","Female","Heavy transport driver",20,56,2.8
+"17-25","Female","Heavy transport passenger",24,76,3.17
+"17-25","Female","Heavy transport unknown position",3,3,1
+"17-25","Female","Motorcyclist",2082,8012,3.85
+"17-25","Female","Other or unknown",419,1476,3.52
+"17-25","Female","Pedal cyclist",1636,3541,2.16
+"17-25","Female","Pedestrian",1910,12025,6.3
+"17-25","Female","Pick-up truck or van occupant",167,726,4.35
+"17-25","Male","Bus occupant",95,356,3.75
+"17-25","Male","Car driver",17691,76439,4.32
+"17-25","Male","Car passenger",7170,35293,4.92
+"17-25","Male","Car unknown position",1163,6846,5.89
+"17-25","Male","Heavy transport driver",337,1405,4.17
+"17-25","Male","Heavy transport passenger",89,437,4.91
+"17-25","Male","Heavy transport unknown position",41,195,4.76
+"17-25","Male","Motorcyclist",20923,91089,4.35
+"17-25","Male","Other or unknown",828,3847,4.65
+"17-25","Male","Pedal cyclist",6488,14046,2.16
+"17-25","Male","Pedestrian",2897,17806,6.15
+"17-25","Male","Pick-up truck or van occupant",630,3254,5.17
+"26-39","Female","Bus occupant",165,464,2.81
+"26-39","Female","Car driver",16636,49137,2.95
+"26-39","Female","Car passenger",5497,20788,3.78
+"26-39","Female","Car unknown position",1077,3655,3.39
+"26-39","Female","Heavy transport driver",29,273,9.41
+"26-39","Female","Heavy transport passenger",36,127,3.53
+"26-39","Female","Heavy transport unknown position",10,50,5
+"26-39","Female","Motorcyclist",2611,12089,4.63
+"26-39","Female","Other or unknown",451,1611,3.57
+"26-39","Female","Pedal cyclist",3876,8399,2.17
+"26-39","Female","Pedestrian",2032,13874,6.83
+"26-39","Female","Pick-up truck or van occupant",129,486,3.77
+"26-39","Male","Bus occupant",138,560,4.06
+"26-39","Male","Car driver",18617,80897,4.35
+"26-39","Male","Car passenger",4196,20757,4.95
+"26-39","Male","Car unknown position",1234,6093,4.94
+"26-39","Male","Heavy transport driver",1177,5796,4.92
+"26-39","Male","Heavy transport passenger",92,431,4.68
+"26-39","Male","Heavy transport unknown position",86,383,4.45
+"26-39","Male","Motorcyclist",23699,121233,5.12
+"26-39","Male","Other or unknown",930,3949,4.25
+"26-39","Male","Pedal cyclist",12859,30815,2.4
+"26-39","Male","Pedestrian",3306,25307,7.65
+"26-39","Male","Pick-up truck or van occupant",607,3882,6.4
+"40-64","Female","Bus occupant",459,1768,3.85
+"40-64","Female","Car driver",21130,80389,3.8
+"40-64","Female","Car passenger",7027,30461,4.33
+"40-64","Female","Car unknown position",1265,7190,5.68
+"40-64","Female","Heavy transport driver",69,320,4.64
+"40-64","Female","Heavy transport passenger",59,484,8.2
+"40-64","Female","Heavy transport unknown position",20,38,1.9
+"40-64","Female","Motorcyclist",3840,24422,6.36
+"40-64","Female","Other or unknown",736,3794,5.15
+"40-64","Female","Pedal cyclist",6721,20197,3.01
+"40-64","Female","Pedestrian",3290,31064,9.44
+"40-64","Female","Pick-up truck or van occupant",180,938,5.21
+"40-64","Male","Bus occupant",314,1337,4.26
+"40-64","Male","Car driver",21249,107469,5.06
+"40-64","Male","Car passenger",3367,18514,5.5
+"40-64","Male","Car unknown position",1395,8455,6.06
+"40-64","Male","Heavy transport driver",2672,17092,6.4
+"40-64","Male","Heavy transport passenger",138,880,6.38
+"40-64","Male","Heavy transport unknown position",237,2074,8.75
+"40-64","Male","Motorcyclist",29639,190955,6.44
+"40-64","Male","Other or unknown",1413,7395,5.23
+"40-64","Male","Pedal cyclist",23642,80136,3.39
+"40-64","Male","Pedestrian",4017,43984,10.95
+"40-64","Male","Pick-up truck or van occupant",845,5212,6.17
+"65-74","Female","Bus occupant",242,1151,4.76
+"65-74","Female","Car driver",5630,32024,5.69
+"65-74","Female","Car passenger",2928,19861,6.78
+"65-74","Female","Car unknown position",363,4762,13.12
+"65-74","Female","Heavy transport driver",5,84,16.8
+"65-74","Female","Heavy transport passenger",16,85,5.31
+"65-74","Female","Heavy transport unknown position",4,10,2.5
+"65-74","Female","Motorcyclist",263,2122,8.07
+"65-74","Female","Other or unknown",207,2555,12.34
+"65-74","Female","Pedal cyclist",1176,4656,3.96
+"65-74","Female","Pedestrian",1516,19839,13.09
+"65-74","Female","Pick-up truck or van occupant",41,214,5.22
+"65-74","Male","Bus occupant",154,1349,8.76
+"65-74","Male","Car driver",5589,37410,6.69
+"65-74","Male","Car passenger",840,4815,5.73
+"65-74","Male","Car unknown position",277,3337,12.05
+"65-74","Male","Heavy transport driver",265,1526,5.76
+"65-74","Male","Heavy transport passenger",24,271,11.29
+"65-74","Male","Heavy transport unknown position",31,134,4.32
+"65-74","Male","Motorcyclist",2837,25503,8.99
+"65-74","Male","Other or unknown",315,2255,7.16
+"65-74","Male","Pedal cyclist",3939,23212,5.89
+"65-74","Male","Pedestrian",1255,17382,13.85
+"65-74","Male","Pick-up truck or van occupant",153,1343,8.78
+"75+","Female","Bus occupant",541,3905,7.22
+"75+","Female","Car driver",5691,47693,8.38
+"75+","Female","Car passenger",3470,29640,8.54
+"75+","Female","Car unknown position",374,6562,17.55
+"75+","Female","Heavy transport driver",1,1,1
+"75+","Female","Heavy transport passenger",16,96,6
+"75+","Female","Heavy transport unknown position",3,10,3.33
+"75+","Female","Motorcyclist",108,951,8.81
+"75+","Female","Other or unknown",271,4861,17.94
+"75+","Female","Pedal cyclist",234,1708,7.3
+"75+","Female","Pedestrian",1898,30142,15.88
+"75+","Female","Pick-up truck or van occupant",27,172,6.37
+"75+","Male","Bus occupant",191,1453,7.61
+"75+","Male","Car driver",6519,54969,8.43
+"75+","Male","Car passenger",1096,8411,7.67
+"75+","Male","Car unknown position",288,5028,17.46
+"75+","Male","Heavy transport driver",37,366,9.89
+"75+","Male","Heavy transport passenger",11,91,8.27
+"75+","Male","Heavy transport unknown position",1,73,73
+"75+","Male","Motorcyclist",777,9495,12.22
+"75+","Male","Other or unknown",270,4164,15.42
+"75+","Male","Pedal cyclist",1550,11008,7.1
+"75+","Male","Pedestrian",1758,27488,15.64
+"75+","Male","Pick-up truck or van occupant",73,741,10.15
+"8-16","Female","Bus occupant",71,97,1.37
+"8-16","Female","Car driver",252,616,2.44
+"8-16","Female","Car passenger",3586,11524,3.21
+"8-16","Female","Car unknown position",151,260,1.72
+"8-16","Female","Heavy transport passenger",5,5,1
+"8-16","Female","Heavy transport unknown position",3,3,1
+"8-16","Female","Motorcyclist",627,1822,2.91
+"8-16","Female","Other or unknown",102,391,3.83
+"8-16","Female","Pedal cyclist",1838,3384,1.84
+"8-16","Female","Pedestrian",1233,5547,4.5
+"8-16","Female","Pick-up truck or van occupant",37,187,5.05
+"8-16","Male","Bus occupant",51,96,1.88
+"8-16","Male","Car driver",405,2083,5.14
+"8-16","Male","Car passenger",3000,12474,4.16
+"8-16","Male","Car unknown position",155,461,2.97
+"8-16","Male","Heavy transport driver",2,4,2
+"8-16","Male","Heavy transport passenger",29,138,4.76
+"8-16","Male","Heavy transport unknown position",4,5,1.25
+"8-16","Male","Motorcyclist",4532,13898,3.07
+"8-16","Male","Other or unknown",236,727,3.08
+"8-16","Male","Pedal cyclist",9102,17101,1.88
+"8-16","Male","Pedestrian",1969,9210,4.68
+"8-16","Male","Pick-up truck or van occupant",63,174,2.76
