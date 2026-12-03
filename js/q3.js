@@ -100,10 +100,11 @@
   };
 
   // Self-contained GeoJSON boundaries for Australia's 8 states & territories
+  // All exterior rings wound clockwise for d3-geo spherical projection
   const AUSTRALIA_GEOJSON = {
     type: "FeatureCollection",
     features: [
-      { type: "Feature", properties: { state: "WA" }, geometry: { type: "Polygon", coordinates: [[[129.0, -14.8], [126.5, -14.0], [122.2, -18.0], [114.1, -21.8], [115.0, -34.3], [118.0, -35.0], [124.0, -33.9], [129.0, -31.7], [129.0, -14.8]]] } },
+      { type: "Feature", properties: { state: "WA" }, geometry: { type: "Polygon", coordinates: [[[129.0, -14.8], [129.0, -31.7], [124.0, -33.9], [118.0, -35.0], [115.0, -34.3], [114.1, -21.8], [122.2, -18.0], [126.5, -14.0], [129.0, -14.8]]] } },
       { type: "Feature", properties: { state: "NT" }, geometry: { type: "Polygon", coordinates: [[[129.0, -14.8], [130.8, -12.0], [136.8, -12.3], [135.8, -15.0], [138.0, -16.5], [138.0, -26.0], [129.0, -26.0], [129.0, -14.8]]] } },
       { type: "Feature", properties: { state: "SA" }, geometry: { type: "Polygon", coordinates: [[[129.0, -26.0], [138.0, -26.0], [141.0, -26.0], [141.0, -38.0], [138.5, -35.6], [135.8, -34.9], [133.5, -32.2], [129.0, -31.7], [129.0, -26.0]]] } },
       { type: "Feature", properties: { state: "Qld" }, geometry: { type: "Polygon", coordinates: [[[138.0, -16.5], [141.0, -16.8], [142.5, -10.7], [145.4, -15.5], [149.2, -21.1], [153.5, -28.2], [149.0, -29.0], [141.0, -29.0], [141.0, -26.0], [138.0, -26.0], [138.0, -16.5]]] } },
@@ -506,6 +507,9 @@
         .data(series)
         .join("circle")
         .attr("class", "q3-pt")
+        .attr("tabindex", 0)
+        .attr("role", "img")
+        .attr("aria-label", (d) => `${info.stateName} ${d.year}: ${d.cases.toLocaleString()} hospitalisations, weighted ALOS ${d.weighted_alos.toFixed(2)} days`)
         .attr("cx", (d) => x(d.year))
         .attr("cy", (d) => y(d[lineMetric]))
         .attr("r", 4.2)
@@ -521,13 +525,24 @@
             Weighted ALOS: <strong>${d.weighted_alos.toFixed(2)} days</strong>
           `);
         })
+        .on("focus", function (_, d) {
+          const rect = this.getBoundingClientRect();
+          showTooltip({ pageX: rect.left + window.scrollX, pageY: rect.top + window.scrollY }, `
+            <strong>${info.stateName} – ${d.year}</strong><br>
+            Hospitalisations: <strong>${d.cases.toLocaleString()}</strong><br>
+            Non-fatal bed days: <strong>${d.bed_days.toLocaleString()}</strong><br>
+            Weighted ALOS: <strong>${d.weighted_alos.toFixed(2)} days</strong>
+          `);
+        })
+        .on("blur", hideTooltip)
         .on("mouseleave", hideTooltip);
     }
 
     // Data note footer inside chart panel
+    const totalCasesAll = d3.sum(summaryData, (d) => d.cases);
     root.append("p")
       .attr("class", "q3-data-note")
-      .text("Non-fatal road traffic hospitalisations (403,293 state-allocated cases, excluding 7,591 unrecorded/offshore cases). Reporting breaks: Victoria July 2012, NSW June 2017. Raw counts reflect population size rather than per-capita risk. Source: BITRE (2023).");
+      .text(`Non-fatal road traffic hospitalisations (${totalCasesAll.toLocaleString()} state-allocated cases, excluding 7,591 unrecorded/offshore cases). Reporting breaks: Victoria July 2012, NSW June 2017, and 2015–16 rehabilitation bed-day coding change. Raw counts reflect population size rather than per-capita risk. Source: BITRE (2023).`);
 
     function update() {
       modeGroup.selectAll("button")
@@ -537,12 +552,18 @@
 
       stateSelect.property("value", selectedState);
 
-      if (currentMetric === "cases") {
-        takeaway.text("NSW (116,060) and Victoria (107,942) recorded the highest 11-year totals, together accounting for 55.5% of state-allocated admissions.");
-      } else if (currentMetric === "weighted_alos") {
-        takeaway.text("Decentralised jurisdictions carry the longest stays per crash: Northern Territory leads at 5.64 days, followed by Tasmania (5.54) and WA (5.51).");
-      } else {
-        takeaway.text("Across jurisdictions without reporting breaks, Queensland grew +65.2% (2011–2021), while NSW's apparent −15.2% fall follows its June 2017 ED policy break.");
+      const byCases = summaryData.slice().sort((a, b) => d3.descending(a.cases, b.cases));
+      const byAlos = summaryData.slice().sort((a, b) => d3.descending(a.weighted_alos, b.weighted_alos));
+      const noBreakGrowth = summaryData.filter((d) => !d.break_flag).sort((a, b) => d3.descending(a.pct_change, b.pct_change));
+      const nswRow = summaryByState.get("NSW");
+
+      if (currentMetric === "cases" && byCases.length >= 2) {
+        const topTwoShare = (((byCases[0].cases + byCases[1].cases) / totalCasesAll) * 100).toFixed(1);
+        takeaway.text(`${byCases[0].stateName} (${byCases[0].cases.toLocaleString()}) and ${byCases[1].stateName} (${byCases[1].cases.toLocaleString()}) recorded the highest 11-year totals, together accounting for ${topTwoShare}% of state-allocated admissions.`);
+      } else if (currentMetric === "weighted_alos" && byAlos.length >= 3) {
+        takeaway.text(`Decentralised jurisdictions carry the longest stays per crash: ${byAlos[0].stateName} leads at ${byAlos[0].weighted_alos.toFixed(2)} days, followed by ${byAlos[1].stateName} (${byAlos[1].weighted_alos.toFixed(2)}) and ${byAlos[2].state} (${byAlos[2].weighted_alos.toFixed(2)}).`);
+      } else if (noBreakGrowth.length >= 1 && nswRow) {
+        takeaway.text(`Across jurisdictions without reporting breaks, ${noBreakGrowth[0].stateName} grew +${noBreakGrowth[0].pct_change.toFixed(1)}% (2011–2021), while NSW's apparent ${nswRow.pct_change.toFixed(1)}% fall follows its June 2017 ED policy break.`);
       }
 
       renderMap();

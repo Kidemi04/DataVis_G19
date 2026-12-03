@@ -120,7 +120,8 @@
       d3.select("#q5-details-title").text(row.area + " · " + row.year);
       d3.select("#q5-first-nations").text(shareDetail(row.firstCount, row.firstTotal, row.firstShare));
       d3.select("#q5-non-indigenous").text(shareDetail(row.nonCount, row.nonTotal, row.nonShare));
-      d3.select("#q5-gap").text(formatGap(row.gap) + " pp");
+      const direction = row.gap < 0 ? "lower First Nations share" : "higher First Nations share";
+      d3.select("#q5-gap").text(formatGap(row.gap) + " pp (" + direction + "; " + formatDecimal(Math.abs(row.gap)) + " pp from zero)");
     }
 
     // Keep the selected cell available for keyboard navigation.
@@ -130,7 +131,7 @@
         .attr("aria-pressed", (row) => String(row === selected));
     }
 
-    // Move focus through the heatmap with arrow keys.
+    // Move focus through the heatmap with arrow keys and sync the linked trend chart.
     function handleArrow(event, row) {
       const step = {
         ArrowLeft: [0, -1],
@@ -145,6 +146,7 @@
       const yearIndex = years.indexOf(row.year) + step[compact ? 0 : 1];
       const next = byAreaAndYear.get(areas[areaIndex])?.get(years[yearIndex]);
       if (next) {
+        selectCell(next);
         cells.filter((cell) => cell === next).node().focus();
       }
     }

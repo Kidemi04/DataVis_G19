@@ -349,6 +349,9 @@
               cum = end;
 
               svg.append("rect")
+                .attr("tabindex", 0)
+                .attr("role", "img")
+                .attr("aria-label", `Age ${age}, ${sex}, ${ru}: ${cell.cases.toLocaleString()} hospitalisations (${cell.share_pct}%), weighted ALOS ${cell.weighted_alos.toFixed(2)} days`)
                 .attr("x", isLeft ? xScale(end) : xScale(start))
                 .attr("y", y(age))
                 .attr("width", Math.max(0, Math.abs(xScale(end) - xScale(start))))
@@ -365,6 +368,16 @@
                     Weighted ALOS: <strong>${cell.weighted_alos.toFixed(2)} days</strong>
                   `);
                 })
+                .on("focus", function () {
+                  const rect = this.getBoundingClientRect();
+                  showTooltip({ pageX: rect.left + window.scrollX, pageY: rect.top + window.scrollY }, `
+                    <strong>Age ${age} – ${sex} (${ru})</strong><br>
+                    Hospitalisations: <strong>${cell.cases.toLocaleString()}</strong> (${cell.share_pct}% of ${sex} group)<br>
+                    Non-fatal bed days: <strong>${cell.bed_days.toLocaleString()}</strong><br>
+                    Weighted ALOS: <strong>${cell.weighted_alos.toFixed(2)} days</strong>
+                  `);
+                })
+                .on("blur", hideTooltip)
                 .on("mouseleave", hideTooltip);
             }
           }
@@ -420,6 +433,12 @@
           .data(rows)
           .join("rect")
           .attr("class", "q4-bar")
+          .attr("tabindex", 0)
+          .attr("role", "img")
+          .attr("aria-label", (d) => {
+            const label = selectedRoadUser === "ALL" ? "All Road Users" : selectedRoadUser;
+            return `Age ${d.age}, ${d.sex}, ${label}: ${d.cases.toLocaleString()} hospitalisations (${d.share_pct}%), weighted ALOS ${d.weighted_alos.toFixed(2)} days`;
+          })
           .attr("x", (d) => (d.sex === "Male" ? xMale(d[currentMetric]) : xFemale(0)))
           .attr("y", (d) => y(d.age))
           .attr("width", (d) => (d.sex === "Male"
@@ -437,6 +456,17 @@
               Weighted ALOS: <strong>${d.weighted_alos.toFixed(2)} days</strong>
             `);
           })
+          .on("focus", function (_, d) {
+            const label = selectedRoadUser === "ALL" ? "All Road Users" : selectedRoadUser;
+            const rect = this.getBoundingClientRect();
+            showTooltip({ pageX: rect.left + window.scrollX, pageY: rect.top + window.scrollY }, `
+              <strong>Age ${d.age} – ${d.sex} (${label})</strong><br>
+              Hospitalisations: <strong>${d.cases.toLocaleString()}</strong> (${d.share_pct}% of age-sex group)<br>
+              Non-fatal bed days: <strong>${d.bed_days.toLocaleString()}</strong><br>
+              Weighted ALOS: <strong>${d.weighted_alos.toFixed(2)} days</strong>
+            `);
+          })
+          .on("blur", hideTooltip)
           .on("mouseleave", hideTooltip);
 
         svg.selectAll("text.q4-val")
